@@ -14,7 +14,7 @@ permissions:
 jobs:
   macos:
     name: macOS universal
-    runs-on: macos-latest
+    runs-on: macos-14
     timeout-minutes: 70
     steps:
       - uses: actions/checkout@v4
