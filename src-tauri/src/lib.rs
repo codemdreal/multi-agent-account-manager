@@ -1378,9 +1378,9 @@ async fn set_app_language(
   #[cfg(desktop)]
   {
     let (toggle, quit, tooltip) = if english {
-      ("Show / Hide Window", "Quit 叠号", "叠号 · AI Account Manager")
+      ("Show / Hide Window", "Quit AI Account Manager", "AI Account Manager")
     } else {
-      ("显示 / 隐藏窗口", "退出叠号", "叠号 · AI 助手账号切换器")
+      ("Show / Hide Window", "Quit AI Account Manager", "叠号 · AI 助手账号切换器")
     };
     let items = app.state::<TrayItems>();
     items.toggle.set_text(toggle).map_err(|err| err.to_string())?;
@@ -3876,9 +3876,9 @@ pub fn run() {
         use tauri::menu::{Menu, MenuItem, PredefinedMenuItem};
         use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
 
-        let toggle_item = MenuItem::with_id(app, "tray_toggle", "显示 / 隐藏窗口", true, None::<&str>)?;
+        let toggle_item = MenuItem::with_id(app, "tray_toggle", "Show / Hide Window", true, None::<&str>)?;
         let sep_item = PredefinedMenuItem::separator(app)?;
-        let quit_item = MenuItem::with_id(app, "tray_quit", "退出叠号", true, None::<&str>)?;
+        let quit_item = MenuItem::with_id(app, "tray_quit", "Quit AI Account Manager", true, None::<&str>)?;
         let tray_menu = Menu::with_items(app, &[&toggle_item, &sep_item, &quit_item])?;
         let tray_icon = match app.default_window_icon().cloned() {
           Some(icon) => icon,

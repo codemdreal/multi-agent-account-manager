@@ -1257,7 +1257,7 @@ export const english = {
   "已保存到下载目录：{0}": "Saved to Downloads: {0}",
   "已保存：{0}": "Saved: {0}",
   "已复制全文": "Copied full text",
-  "叠号": "Diehao",
+  "叠号": "AI Account Manager",
   "常规": "General",
   "文件下载位置": "Download location",
   "系统默认下载目录": "System default Downloads folder",

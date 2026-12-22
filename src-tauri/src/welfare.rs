@@ -9,7 +9,7 @@ use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 use tokio::sync::{Mutex, OnceCell};
 use url::Url;
 
-const PRO_PUBLIC_KEY_B64: &str = match option_env!("DIEHAO_PRO_PUBLIC_KEY_B64") {
+const PRO_PUBLIC_KEY_B64: &str = match None::<&str> {
   Some(v) => v,
   None => "",
 };
@@ -397,15 +397,8 @@ fn is_allowed_server_base(raw: &str) -> Option<String> {
   }
 }
 
-pub fn resolve_welfare_base_url(fallback_url: Option<&str>) -> Option<(String, bool)> {
-  if let Some(official) = crate::self_hosted_sync::official_server_url() {
-    if let Some(clean) = is_allowed_server_base(&official) {
-      return Some((clean, true));
-    }
-  }
-  if let Some(fb) = fallback_url.and_then(is_allowed_server_base) {
-    return Some((fb, false));
-  }
+pub fn resolve_welfare_base_url(_fallback_url: Option<&str>) -> Option<(String, bool)> {
+  // Clean build: sponsor/lottery ("welfare") fetch disabled entirely.
   None
 }
 

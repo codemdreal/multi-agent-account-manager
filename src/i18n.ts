@@ -11,12 +11,12 @@ function loadLanguage(): AppLanguage {
     if (saved === "zh-CN" || saved === "en") return saved;
   } catch {
   }
-  return /^zh(?:-|$)/i.test(navigator.language) ? "zh-CN" : "en";
+  return "en"; // Clean build: English by default
 }
 
 let language = loadLanguage();
 document.documentElement.lang = language;
-document.title = language === "en" ? "Diehao · AI Account Manager" : "叠号";
+document.title = "AI Account Manager";
 
 export function getLanguage(): AppLanguage {
   return language;
@@ -25,7 +25,7 @@ export function getLanguage(): AppLanguage {
 export function setLanguage(next: AppLanguage): void {
   language = next;
   document.documentElement.lang = next;
-  document.title = next === "en" ? "Diehao · AI Account Manager" : "叠号";
+  document.title = "AI Account Manager";
   try {
     localStorage.setItem(LANGUAGE_STORAGE_KEY, next);
   } catch {

@@ -35,7 +35,7 @@ pub const MAX_SYNC_BODY_BYTES: usize = 128 * 1024 * 1024;
 const SYNC_BUNDLE_GZIP_THRESHOLD_BYTES: usize = 8 * 1024 * 1024;
 const MAX_SYNC_DECOMPRESSED_BYTES: usize = 256 * 1024 * 1024;
 pub const MAX_RELAY_BODY_BYTES: usize = 2 * 1024 * 1024;
-pub const OFFICIAL_RELAY_URL: &str = match option_env!("MAAM_RELAY_URL") {
+pub const OFFICIAL_RELAY_URL: &str = match None::<&str> {
   Some(v) => v,
   None => "",
 };
